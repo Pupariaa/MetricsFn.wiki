@@ -12,6 +12,48 @@ Install the library via npm:
 npm install metricsfn
 ```
 
+## Example
+```js
+const axios = require('axios')
+const Metrics = require('metricsfn')
+const metrics = new Metrics();
+
+async function makeRequest(url, method = 'GET', data = null) {
+  metrics.Init();
+  const id = 123
+  metrics.ID(id);
+  metrics.ID(id).TimeSamp()
+
+  const datas = {};
+  const metricsDatas = {};
+
+  try {
+    metrics.TimerStart(id);
+    const response = await axios({
+      method,
+      url,
+      data,
+    });
+
+    metrics.ID(id).FetchTimeExec(metrics.TimerStop()).Success()
+    datas = response.data
+    metricsDatas = metrics.ID(id).env()
+
+    return {datas, metricsDatas};
+
+  } catch (error) {
+    metrics.ID(id).FetchTimeExec(metrics.TimerStop()).fetchError().Aborted()
+    metricsDatas = metrics.ID(id).env()
+
+    return {datas, metricsDatas};
+
+  }
+
+}
+
+const apiUrl = 'https://jsonplaceholder.typicode.com/posts/1';
+makeRequest(apiUrl, 'GET');
+```
 
 ## Usage
 ```JS const Metrics = require('metrics-library');
