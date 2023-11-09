@@ -42,7 +42,7 @@ async function makeRequest(url, method = 'GET', data = null) {
     return {datas, metricsDatas};
 
   } catch (error) {
-    metrics.ID(id).FetchTimeExec(metrics.TimerStop()).fetchError().Aborted()
+    metrics.ID(id).FetchTimeExec(metrics.TimerStop()).FetchError().Aborted()
     metricsDatas = metrics.ID(id).env()
 
     return {datas, metricsDatas};
